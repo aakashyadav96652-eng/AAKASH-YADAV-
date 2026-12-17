@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aakash – Free Career Guidance Portal for Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top"><div class="wrap">
+<div class="nav"><b>Aakash</b><div><a href="#path">My path</a><a href="#quiz">Find my career</a><a href="#careers">Careers</a><a href="#help">Free help</a><a href="#survey">Survey</a><a href="#ask">Ask us</a><button class="fsb" id="fs" type="button" aria-label="Change text size">A+</button><button class="fsb" id="th" type="button" aria-label="Switch to dark mode">🌙</button><button class="fsb" id="lg" type="button">Login / Register</button><span class="who" id="who">Not signed in</span></div></div>
+<div class="hero">
+<div>
+<h1>Where do I go after this class?</h1>
+<p>Aakash gives free, plain-language career guidance to students from low-income and rural families. Say your question out loud and see your options, exams and scholarships.</p>
+</div>
+<div class="panel">
+<h2>Ask by voice</h2>
+<button class="mic" id="mic" aria-label="Search by voice">🎤</button>
+<input id="q" type="search" placeholder="…or type: teacher, doctor, ITI, bank job" aria-label="Search careers">
+<div style="margin-top:12px"><label for="lang">Language </label>
+<select id="lang"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="mr-IN">मराठी</option></select></div>
+<div id="status" role="status" aria-live="polite"></div>
+</div>
+</div>
+</div></div>
+
+<main>
+<section id="quiz"><div class="wrap">
+<h2>Find my career in 4 questions</h2>
+<p class="lead">No right or wrong answers. Pick what feels most like you.</p>
+<div class="quiz" id="qz" aria-live="polite"></div>
+</div></section>
+
+<section id="path"><div class="wrap">
+<h2>Start from where you are</h2>
+<p class="lead">Pick your current stage to see sensible next steps.</p>
+<div class="road" id="road"></div>
+<div id="stage" aria-live="polite"></div>
+</div></section>
+
+<section id="careers"><div class="wrap">
+<h2>Explore careers</h2>
+<div class="cats" id="cats"></div>
+<div class="list" id="list"></div>
+</div></section>
+
+<section id="help"><div class="wrap">
+<h2>Free help you can claim</h2>
+<div class="three">
+<div class="box"><h3>Scholarships</h3><ul><li>National Scholarship Portal (scholarships.gov.in) lists central and state schemes</li><li>Post-Matric scholarships for SC, ST, OBC and minority students</li><li>State scholarships: ask your school or college office</li></ul></div>
+<div class="box"><h3>Free learning</h3><ul><li>SWAYAM and NPTEL: free university courses</li><li>DIKSHA and PM eVidya: lessons in many languages</li><li>Skill India Digital: short job-ready courses</li></ul></div>
+<div class="box"><h3>Loans and low fees</h3><ul><li>Vidyalakshmi portal: one form for bank education loans</li><li>Government ITIs and polytechnics have very low fees</li><li>Ask colleges about fee waivers and hostels</li></ul></div>
+</div>
+<p class="lead" style="margin-top:14px">Rules and dates change every year. Confirm on the official website or at your school.</p>
+</div></section>
+
+<section id="survey"><div class="wrap">
+<div class="box" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:6px solid var(--orange)">
+<div style="flex:1 1 320px"><h2 style="margin-bottom:.3em">Help us improve: 2-minute survey</h2><p class="lead" style="margin:0">Tell us your language and learning preferences and what stops you from planning your career. Your answers help build this portal for students like you.</p></div>
+<a class="btn" style="text-decoration:none;display:inline-block" href="https://docs.google.com/forms/d/e/1FAIpQLScRPfablKD126c-H5352SBTelKrlEoWFcOKsy9KykpChI2ZOg/viewform" target="_blank" rel="noopener">Take the survey (Google Form)</a>
+</div>
+</div></section>
+
+<section id="ask"><div class="wrap two">
+<div>
+<h2>Ask us for guidance</h2>
+<p class="lead" id="authnote">Please login or register to submit a request.</p>
+<form id="f">
+<label for="name">Your name</label><input id="name" required autocomplete="name">
+<label for="cls">Class or course</label>
+<select id="cls"><option>Class 8–9</option><option>Class 10</option><option>Class 11–12</option><option>College / Diploma</option><option>Passed out</option></select>
+<label for="state">Village / city and state</label><input id="state" autocomplete="address-level2">
+<label for="msg">What do you need help with?</label>
+<textarea id="msg" rows="4" required placeholder="Example: I passed Class 10 with 58%. My family cannot afford college. What can I do?"></textarea>
+<div class="row">
+<button class="btn" type="submit">Submit request</button>
+<button class="btn alt" type="button" id="vmsg">🎤 Speak question</button>
+</div>
+<div id="fstat" role="status" aria-live="polite" style="margin-top:10px;font-weight:700;color:var(--ok)"></div>
+</form>
+</div>
+<div>
+<h2>Saved requests</h2>
+<div id="saved"></div>
+<button class="btn alt sm" id="mycsv" type="button">Download my requests (CSV)</button>
+</div>
+</div></section>
+
+</main>
+
+<section id="dash" hidden><div class="wrap">
+<h2><span class="live"></span>Admin dashboard</h2>
+<p class="lead">Visible only to the admin. Shows all requests saved on this device.</p>
+<div class="box"><h3 id="total">0 responses</h3><div id="chart"></div></div>
+<div class="row"><button class="btn" id="csv" type="button">Download all (CSV)</button><button class="btn alt" id="rep" type="button">Email this report</button></div>
+<div id="dst" role="status" aria-live="polite" style="margin-top:8px;font-weight:700;color:var(--ok)"></div>
+<div style="overflow-x:auto;margin-top:16px"><table><thead><tr><th>Time</th><th>Name</th><th>Class</th><th>Place</th><th>Question</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</div></section>
+
+<dialog id="authd" aria-labelledby="atitle">
+<h2 id="atitle">Login</h2>
+<form id="af">
+<div id="nwrap" hidden><label for="aname">Your name</label><input id="aname" autocomplete="name"></div>
+<label for="aemail">Email</label><input id="aemail" type="email" required autocomplete="email">
+<label for="apass">Password (8+ characters, letters and numbers)</label><input id="apass" type="password" required minlength="8" autocomplete="current-password">
+<div class="err" id="aerr" role="alert"></div>
+<div class="row"><button class="btn" type="submit">Continue</button><button class="btn alt" type="button" id="acancel">Cancel</button></div>
+<p style="margin:14px 0 0"><button class="btn alt sm" type="button" id="asw">Create a new account</button></p>
+</form>
+</dialog>
+
+<footer><div class="wrap">Aakash is a student CEP project on equal access to career guidance. Requests are emailed to <a href="mailto:aakashyadav96652@gmail.com">aakashyadav96652@gmail.com</a>. Saved requests stay only in your own browser.</div></footer>
+
+<script src="storage.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
